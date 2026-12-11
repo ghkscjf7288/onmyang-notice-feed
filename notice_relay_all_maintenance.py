@@ -160,7 +160,76 @@ class Post:
     def digest(self):
         return hashlib.sha256(json.dumps(asdict(self),ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 
+def world_payload(html):
+    """Read the public Nuxt JSON payload without evaluating page scripts."""
+    data = BeautifulSoup(html, 'html.parser').find(
+        'script', id='__NUXT_DATA__', type='application/json'
+    )
+    if data is None:
+        return None
+    try:
+        value = json.loads(data.string or '')
+    except ValueError as error:
+        raise PartyError('월드 공지 JSON을 읽지 못했습니다.') from error
+    if not isinstance(value, list):
+        raise PartyError('월드 공지 JSON 형식이 올바르지 않습니다.')
+    return value
+
+
+def world_payload_value(payload, index, expected_type):
+    if type(index) is not int or not 0 <= index < len(payload):
+        raise PartyError('월드 공지 JSON 참조가 올바르지 않습니다.')
+    value = payload[index]
+    if type(value) is not expected_type:
+        raise PartyError('월드 공지 JSON 필드 형식이 올바르지 않습니다.')
+    return value
+
+
+def world_payload_section(payload, field, marker, expected_type):
+    rows = [
+        value for value in payload
+        if isinstance(value, dict) and field in value and marker in value
+    ]
+    if len(rows) != 1:
+        raise PartyError('월드 공지 JSON에서 필요한 데이터를 확인할 수 없습니다.')
+    return world_payload_value(payload, rows[0][field], expected_type)
+
+
+def world_json_list(payload):
+    indexes = world_payload_section(payload, 'threadList', 'pageInfo', list)
+    result = {}
+    for index in indexes:
+        row = world_payload_value(payload, index, dict)
+        key = world_payload_value(payload, row.get('threadId'), str)
+        title = world_payload_value(payload, row.get('title'), str)
+        if not key.isascii() or not key.isdecimal() or not title.strip():
+            raise PartyError('월드 공지 목록의 글 번호 또는 제목을 확인할 수 없습니다.')
+        result[key] = title
+    if not result:
+        raise PartyError('월드 공지 목록을 읽지 못했습니다.')
+    return [(key, title, f'{LISTS["world"]}/{key}') for key, title in result.items()]
+
+
+def world_json_post(payload, key, url):
+    row = world_payload_section(payload, 'thread', 'commentList', dict)
+    if world_payload_value(payload, row.get('threadId'), str) != str(key):
+        raise PartyError('월드 공지의 글 번호가 요청한 글과 일치하지 않습니다.')
+    title = world_payload_value(payload, row.get('title'), str)
+    body = plain(world_payload_value(payload, row.get('content'), str))
+    stamp = world_payload_value(payload, row.get('createDate'), int)
+    if not title.strip() or not body:
+        raise PartyError('월드 공지의 전체 본문을 읽지 못했습니다.')
+    try:
+        published = datetime.fromtimestamp(stamp / 1000, KST).date().isoformat()
+    except (OverflowError, OSError, ValueError) as error:
+        raise PartyError('월드 공지 작성일을 확인할 수 없습니다.') from error
+    return Post('world', str(key), title, url, published, body, [])
+
+
 def world_list(html):
+    payload = world_payload(html)
+    if payload is not None:
+        return world_json_list(payload)
     script,resolve=nuxt(html); result={}
     pattern=rf'threadId:({TOKEN}),headlineId:({TOKEN}),title:({TOKEN})'
     for m in re.finditer(pattern,script):
@@ -170,6 +239,9 @@ def world_list(html):
     return [(key,title,WORLD+f'/ko/community/5005/2120/{key}') for key,title in result.items()]
 
 def world_post(html,key,url):
+    payload = world_payload(html)
+    if payload is not None:
+        return world_json_post(payload, key, url)
     script,resolve=nuxt(html)
     matches=list(re.finditer(r'thread:\{communityId:',script))
     for start in matches:
