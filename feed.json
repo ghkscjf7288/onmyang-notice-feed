@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T10:59:16.547548+09:00",
+  "generated_at": "2026-12-17T12:03:47.133197+09:00",
   "sources": {
     "world": {
       "status": "error",
-      "checked_at": "2026-12-17T10:59:19.391460+09:00",
-      "error_type": "HTTPError",
+      "checked_at": "2026-12-17T12:03:50.315618+09:00",
+      "error_type": "PartyError",
       "posts": []
     },
     "planet": {
       "status": "ok",
-      "checked_at": "2026-12-17T10:59:28.393281+09:00",
+      "checked_at": "2026-12-17T12:04:01.180282+09:00",
       "posts": [
         {
           "source": "planet",
@@ -281,7 +281,7 @@
     },
     "event": {
       "status": "ok",
-      "checked_at": "2026-12-17T10:59:32.164185+09:00",
+      "checked_at": "2026-12-17T12:04:05.093577+09:00",
       "posts": [
         {
           "source": "event",
@@ -614,7 +614,7 @@
     },
     "patch": {
       "status": "ok",
-      "checked_at": "2026-12-17T10:59:32.339701+09:00",
+      "checked_at": "2026-12-17T12:04:05.274761+09:00",
       "posts": [
         {
           "source": "patch",
