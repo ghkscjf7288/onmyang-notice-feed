@@ -822,6 +822,32 @@
               "🔹 몬스터 / 아이템 / 필드",
               "https://mapleplanet.io/uploads/cs/content-1a61a0ee-46f0-4457-ab33-d5c5afc51fc7.png"
             ]
+          ],
+          "image_facts": [
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-5467e742-1971-468a-9d28-ad1464f5c5da.png",
+              "sha256": "37c44c8074f3939012955ad13cee1ecac3154b9541d7d8f20e41ea9559f731ec",
+              "kind": "reward",
+              "text": "핑크빛 성배 기본 옵션은 올스탯·공격력·마력 +5, HP·MP +50, 업그레이드 1회",
+              "box": [
+                7,
+                542,
+                253,
+                872
+              ]
+            },
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-5467e742-1971-468a-9d28-ad1464f5c5da.png",
+              "sha256": "37c44c8074f3939012955ad13cee1ecac3154b9541d7d8f20e41ea9559f731ec",
+              "kind": "reward",
+              "text": "주문서 성공률 100%, 옵션 변화 없음 18.38%이며 하락 가능",
+              "box": [
+                616,
+                548,
+                842,
+                947
+              ]
+            }
           ]
         },
         {
