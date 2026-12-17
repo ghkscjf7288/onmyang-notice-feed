@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T09:04:29.759836+09:00",
+  "generated_at": "2026-12-17T10:05:02.084438+09:00",
   "sources": {
     "world": {
       "status": "error",
-      "checked_at": "2026-12-17T09:04:33.168381+09:00",
+      "checked_at": "2026-12-17T10:05:05.644725+09:00",
       "error_type": "HTTPError",
       "posts": []
     },
     "planet": {
       "status": "ok",
-      "checked_at": "2026-12-17T09:04:41.498283+09:00",
+      "checked_at": "2026-12-17T10:05:15.538072+09:00",
       "posts": [
         {
           "source": "planet",
@@ -281,7 +281,7 @@
     },
     "event": {
       "status": "ok",
-      "checked_at": "2026-12-17T09:04:44.106272+09:00",
+      "checked_at": "2026-12-17T10:05:18.700528+09:00",
       "posts": [
         {
           "source": "event",
@@ -614,7 +614,7 @@
     },
     "patch": {
       "status": "ok",
-      "checked_at": "2026-12-17T09:04:44.289064+09:00",
+      "checked_at": "2026-12-17T10:05:18.877906+09:00",
       "posts": [
         {
           "source": "patch",
@@ -826,19 +826,19 @@
           "image_facts": [
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-5467e742-1971-468a-9d28-ad1464f5c5da.png",
-              "sha256": "37c44c8074f3939012955ad13cee1ecac3154b9541d7d8f20e41ea9559f731ec",
+              "sha256": "aedb4f24b5a0108212061c1908c6c3c0f2b56a0a42c01deb36b29ab902b69573",
               "kind": "reward",
               "text": "핑크빛 성배 기본 옵션은 올스탯·공격력·마력 +5, HP·MP +50, 업그레이드 1회",
               "box": [
                 7,
                 542,
-                253,
+                282,
                 872
               ]
             },
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-5467e742-1971-468a-9d28-ad1464f5c5da.png",
-              "sha256": "37c44c8074f3939012955ad13cee1ecac3154b9541d7d8f20e41ea9559f731ec",
+              "sha256": "aedb4f24b5a0108212061c1908c6c3c0f2b56a0a42c01deb36b29ab902b69573",
               "kind": "reward",
               "text": "주문서 성공률 100%, 옵션 변화 없음 18.38%이며 하락 가능",
               "box": [
