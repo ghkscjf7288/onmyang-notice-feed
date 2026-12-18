@@ -1163,6 +1163,34 @@
               "🔹 기타",
               "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png"
             ]
+          ],
+          "image_facts": [
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png",
+              "sha256": "fcec248fd29d3b71cac434d0ae498bc146e384775aadf6c5e92fc760e776ce24",
+              "kind": "xp_coupon",
+              "text": "경험치 100% 쿠폰(30분) 2개",
+              "box": [
+                493,
+                566,
+                990,
+                671
+              ],
+              "style": "box"
+            },
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png",
+              "sha256": "fcec248fd29d3b71cac434d0ae498bc146e384775aadf6c5e92fc760e776ce24",
+              "kind": "package_price",
+              "text": "패키지 총액 30,200P → 9,900P (67% 할인)",
+              "box": [
+                10,
+                940,
+                455,
+                990
+              ],
+              "style": "box"
+            }
           ]
         },
         {
