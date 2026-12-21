@@ -1783,6 +1783,21 @@
               "🔹 UI / 편의",
               "https://mapleplanet.io/uploads/cs/content-9a3520ff-2b7a-4433-adf4-d4e4a5235255.png"
             ]
+          ],
+          "image_facts": [
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-c95280d0-b94f-4e90-a6e9-b83bbcb6c9ce.png",
+              "sha256": "77ba63d00f571633830ddc036ca2f9dc726a8fc44533cc56b88c3affc0212b03",
+              "kind": "reward",
+              "text": "패밀리 특권은 사냥 경험치 20% 증가(15분), 길드 경험치 버프만 중첩",
+              "box": [
+                49,
+                459,
+                808,
+                733
+              ],
+              "style": "box"
+            }
           ]
         },
         {
