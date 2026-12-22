@@ -2294,6 +2294,21 @@
               "🔹 UI / 편의",
               "https://mapleplanet.io/uploads/cs/content-b4acb5f9-c518-4afc-9721-1cde2d551c11.png"
             ]
+          ],
+          "image_facts": [
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-62e98057-a0c1-4137-9b58-95fea3fbbda1.png",
+              "sha256": "65b182d8e2e30868531d5d4711ced161ef2c1b58fa3e0bd4aec399c1c2f97117",
+              "kind": "reward",
+              "text": "반 레온 원정대 버프 1시간, 물리공격력 +45·마력 +60·물리/마법방어력 +350",
+              "box": [
+                315,
+                299,
+                984,
+                813
+              ],
+              "style": "box"
+            }
           ]
         },
         {
