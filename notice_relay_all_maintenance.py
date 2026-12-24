@@ -207,8 +207,18 @@ def planet_post(html,kind,key,url):
     if header: header.decompose()
     for node in article.find_all(['script','style']): node.decompose()
     blocks=[]; section='주요 변경'
-    # 변경 목록이 있는 패치에서는 해설 문단이 핵심 변경을 밀어내지 않게 한다.
-    tags=['h2','h3','h4','li'] if kind=='patch' and article.find('li') else ['h2','h3','h4','li','p']
+    # New patch formatting includes important standalone paragraphs and highlighted
+    # commentary. Keep historical relay blocks unchanged to avoid needless old-post edits.
+    modern_patch = kind=='patch' and published >= '2026-12-24'
+    tags=['h2','h3','h4','li'] if kind=='patch' and article.find('li') and not modern_patch else ['h2','h3','h4','li','p']
+    def scoped_heading(node):
+        ancestors = {id(parent) for parent in node.parents}
+        for heading in node.find_all_previous(['h2','h3','h4']):
+            if id(heading.parent) in ancestors and not heading.find_parent('li'):
+                label=heading.get_text(' ',strip=True)
+                if label and '메이플플래닛 패치노트' not in label:
+                    return re.sub(r'^[^가-힣A-Za-z0-9]+','',label)
+        return '주요 변경'
     for node in article.find_all(tags):
         if node.name in ('h2','h3','h4'):
             heading=node.get_text(' ',strip=True)
@@ -232,7 +242,8 @@ def planet_post(html,kind,key,url):
             text=base+(' · '+' / '.join(extras) if extras else '')
         if len(text)<12 or any(x in text for x in ('이용해 주셔서 감사합니다','안내해드립니다.')): continue
         if not any(c.isalnum() for c in text): continue
-        blocks.append([section,text])
+        if modern_patch and any(x in text for x in ('게임 이용에 참고 부탁드립니다','감사합니다.')) and len(text)<30: continue
+        blocks.append([scoped_heading(node) if modern_patch else section,text])
     body=plain(str(article))
     if len(body)<20: raise PartyError('플래닛 공지 본문이 비어 있습니다.')
     return Post(kind,str(key),title,url,published,body,blocks,patch_images(article,url))
