@@ -20,7 +20,8 @@ API = "https://api.github.com/repos/" + REPO + "/contents/feed.json"
 COLLECTOR = "https://raw.githubusercontent.com/" + REPO + "/b5bc2a0344082445641b221c6bd7c14f60559b51/notice_relay_all_maintenance.py"
 HASH = "840927367658df86214cea4c655289ab4a050d0813f031b595391b261445fe8c"
 SOURCES = ("world", "planet", "event", "patch")
-MAX_AGE = timedelta(minutes=75)
+MAX_AGE = timedelta(minutes=75)  # Do not replace a recently successful source with an error.
+RECOVERY_AGE = timedelta(minutes=30)  # 2-hour off-day cadence + freshness guard < 3h bot cutoff.
 SECRET = re.compile(r'(?:[?&#;](?:tok|token|access_token|auth_token|signature|sig|x-amz-[\w-]+|x-goog-[\w-]+|key-pair-id|policy)=|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})', re.I)
 
 def stamp(value):
@@ -46,7 +47,7 @@ def validate(feed):
 
 def needs_recovery(feed, now):
     # Check all source clocks, and retry a failed Planet source even if recent.
-    return any(now - stamp(s["checked_at"]) > MAX_AGE or
+    return any(now - stamp(s["checked_at"]) > RECOVERY_AGE or
                stamp(s["checked_at"]) > now + timedelta(minutes=5) or
                (name != "world" and s["status"] != "ok")
                for name,s in feed["sources"].items())
