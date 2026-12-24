@@ -17,8 +17,8 @@ from urllib.request import Request, urlopen
 
 REPO = "ghkscjf7288/onmyang-notice-feed"
 API = "https://api.github.com/repos/" + REPO + "/contents/feed.json"
-COLLECTOR = "https://raw.githubusercontent.com/" + REPO + "/b5bc2a0344082445641b221c6bd7c14f60559b51/notice_relay_all_maintenance.py"
-HASH = "840927367658df86214cea4c655289ab4a050d0813f031b595391b261445fe8c"
+COLLECTOR = "https://raw.githubusercontent.com/" + REPO + "/2f0ea21182f6c1cf6cb8843686d908612f93cac0/notice_relay_all_maintenance.py"
+HASH = "4935c0ef6d344a588a32da017ab4b268323d0f37020dcbcbb77ca9d8431a5336"
 SOURCES = ("world", "planet", "event", "patch")
 MAX_AGE = timedelta(minutes=75)  # Do not replace a recently successful source with an error.
 RECOVERY_AGE = timedelta(minutes=30)  # 2-hour off-day cadence + freshness guard < 3h bot cutoff.
