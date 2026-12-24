@@ -102,7 +102,7 @@ def api_request(token, method="GET", payload=None):
     req = Request(API + ("?ref=main" if method=="GET" else ""),
         data=None if payload is None else json.dumps(payload).encode(),
         headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,
-                 "X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json",
+                 "X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json","Cache-Control":"no-cache",
                  "User-Agent":"Onmyang-Notice-Recovery"},method=method)
     with urlopen(req,timeout=35) as response:
         return json.load(response)
@@ -160,10 +160,16 @@ def run(force=False):
                 time.sleep(3)
                 continue
             raise
-        _, actual = read_remote(token)
-        for name in SOURCES:
-            if stamp(actual["sources"][name]["checked_at"]) < stamp(merged["sources"][name]["checked_at"]):
-                raise RuntimeError("Saved feed verification failed")
+        # GitHub's branch contents endpoint can briefly return the prior blob
+        # just after a successful PUT. Verify with bounded read-only retries;
+        # never write again just because the first verification is stale.
+        for check in range(6):
+            _, actual = read_remote(token)
+            if all(stamp(actual["sources"][name]["checked_at"]) >= stamp(merged["sources"][name]["checked_at"]) for name in SOURCES):
+                break
+            if check == 5:
+                raise RuntimeError("Saved feed verification failed after read-only retries")
+            time.sleep(3)
         print("Recovery saved and verified:",", ".join(f"{n}={s['status']}({len(s['posts'])})" for n,s in actual["sources"].items()))
         return
 
