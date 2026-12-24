@@ -87,6 +87,37 @@
           "bottom": 15562
         }
       ]
+    },
+    "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png": {
+      "status": "approved",
+      "reviewer": "GPT",
+      "reviewed_at": "2026-12-24T10:37:31.516222+09:00",
+      "source_url": "https://mapleplanet.io/news/events/795",
+      "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
+      "width": 1200,
+      "height": 6460,
+      "cover": {
+        "label": "루돌프의 초대장 · 표지",
+        "top": 0,
+        "bottom": 1920
+      },
+      "sections": [
+        {
+          "label": "12월 24일 핫타임 쿠폰 및 구성품",
+          "top": 1920,
+          "bottom": 3110
+        },
+        {
+          "label": "12월 25일 핫타임 쿠폰 및 구성품",
+          "top": 3110,
+          "bottom": 4300
+        },
+        {
+          "label": "쿠폰 등록 방법 및 유의사항",
+          "top": 4300,
+          "bottom": 6460
+        }
+      ]
     }
   }
 }
