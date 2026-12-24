@@ -1,0 +1,36 @@
+name: Recover stale Onmyang notice feed
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/notice-recovery.yml'
+      - 'recover_notice_feed.py'
+permissions:
+  contents: write
+concurrency:
+  group: onmyang-notice-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Prepare isolated collector
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/onmyang"
+          "$RUNNER_TEMP/onmyang/bin/python" -m pip install --disable-pip-version-check beautifulsoup4==4.15.0
+          curl --fail --silent --show-error --max-time 30 "https://raw.githubusercontent.com/ghkscjf7288/onmyang-notice-feed/$GITHUB_SHA/recover_notice_feed.py" -o "$RUNNER_TEMP/recover_notice_feed.py"
+      - name: Verify freshness and recover if required
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            "$RUNNER_TEMP/onmyang/bin/python" "$RUNNER_TEMP/recover_notice_feed.py"
+          else
+            "$RUNNER_TEMP/onmyang/bin/python" "$RUNNER_TEMP/recover_notice_feed.py" --force
+          fi
