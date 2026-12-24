@@ -364,6 +364,64 @@
               "🎁 플래닛 루돌프의 초대장 이벤트 안내",
               "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png"
             ]
+          ],
+          "image_facts": [
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
+              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
+              "kind": "coupon_code",
+              "text": "HAPPYCHRISTMASEVE",
+              "box": [
+                225,
+                387,
+                773,
+                397
+              ],
+              "style": "underline",
+              "valid_from": "2026-12-24T00:00:00+09:00",
+              "valid_until": "2026-12-25T00:00:00+09:00"
+            },
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
+              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
+              "kind": "coupon_rewards",
+              "text": "12월 24일 상세 구성품",
+              "box": [
+                393,
+                411,
+                608,
+                422
+              ],
+              "style": "underline"
+            },
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
+              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
+              "kind": "coupon_code",
+              "text": "PLANETWITHXMAS",
+              "box": [
+                270,
+                571,
+                729,
+                581
+              ],
+              "style": "underline",
+              "valid_from": "2026-12-25T00:00:00+09:00",
+              "valid_until": "2026-12-26T00:00:00+09:00"
+            },
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
+              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
+              "kind": "coupon_rewards",
+              "text": "12월 25일 상세 구성품",
+              "box": [
+                393,
+                595,
+                608,
+                606
+              ],
+              "style": "underline"
+            }
           ]
         },
         {
