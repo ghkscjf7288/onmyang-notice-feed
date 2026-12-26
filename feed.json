@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T21:56:29.817825+09:00",
+  "generated_at": "2026-12-26T23:59:44.250341+09:00",
   "sources": {
     "world": {
       "status": "error",
-      "checked_at": "2026-12-26T21:56:29.890712+09:00",
+      "checked_at": "2026-12-26T23:59:47.394617+09:00",
       "error_type": "HTTPError",
       "posts": []
     },
     "planet": {
       "status": "ok",
-      "checked_at": "2026-12-26T21:56:31.790589+09:00",
+      "checked_at": "2026-12-26T23:59:59.310018+09:00",
       "posts": [
         {
           "source": "planet",
@@ -285,7 +285,7 @@
     },
     "event": {
       "status": "ok",
-      "checked_at": "2026-12-26T21:56:31.731404+09:00",
+      "checked_at": "2026-12-27T00:00:05.403149+09:00",
       "posts": [
         {
           "source": "event",
@@ -672,7 +672,7 @@
     },
     "patch": {
       "status": "ok",
-      "checked_at": "2026-12-26T21:56:31.570981+09:00",
+      "checked_at": "2026-12-27T00:00:05.539528+09:00",
       "posts": [
         {
           "source": "patch",
@@ -1625,28 +1625,28 @@
           "image_facts": [
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png",
-              "sha256": "94ae30233fa7607dd13d180a1d5dc79b6a32e685daa5147ad61976a5b632f0f2",
+              "sha256": "fcec248fd29d3b71cac434d0ae498bc146e384775aadf6c5e92fc760e776ce24",
               "kind": "xp_coupon",
               "text": "경험치 100% 쿠폰(30분) 2개",
               "style": "box",
               "box": [
-                500,
-                571,
-                890,
-                661
+                493,
+                566,
+                990,
+                671
               ]
             },
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png",
-              "sha256": "94ae30233fa7607dd13d180a1d5dc79b6a32e685daa5147ad61976a5b632f0f2",
+              "sha256": "fcec248fd29d3b71cac434d0ae498bc146e384775aadf6c5e92fc760e776ce24",
               "kind": "package_price",
               "text": "패키지 총액 30,200P → 9,900P (67% 할인)",
               "style": "box",
               "box": [
-                12,
-                944,
-                987,
-                984
+                10,
+                940,
+                455,
+                990
               ]
             }
           ]
@@ -2756,7 +2756,7 @@
           "image_facts": [
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-62e98057-a0c1-4137-9b58-95fea3fbbda1.png",
-              "sha256": "05a9321df7c8cb655d42efb61651f1a40aab980e72a3e7e3d728735bd00ee064",
+              "sha256": "65b182d8e2e30868531d5d4711ced161ef2c1b58fa3e0bd4aec399c1c2f97117",
               "kind": "reward",
               "text": "반 레온 원정대 버프 1시간, 물리공격력 +45·마력 +60·물리/마법방어력 +350",
               "style": "box",
