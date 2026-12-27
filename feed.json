@@ -1076,6 +1076,34 @@
               "🔹 UI / 편의",
               "https://mapleplanet.io/uploads/cs/content-5369f7fd-84a5-4b58-96a0-b7a9ba667f08.png"
             ]
+          ],
+          "image_facts": [
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-7f298a5d-224d-44e5-ad31-76bc79ba855f.png",
+              "sha256": "ae06f7d8e59cd1a02b7990d31c75f2a148a3091041440af52113e8382b237182",
+              "kind": "reward",
+              "text": "메이플 아이돌스타의 훈장 교환·판매 불가",
+              "style": "underline",
+              "box": [
+                345,
+                84,
+                473,
+                120
+              ]
+            },
+            {
+              "image_url": "https://mapleplanet.io/uploads/cs/content-7f298a5d-224d-44e5-ad31-76bc79ba855f.png",
+              "sha256": "ae06f7d8e59cd1a02b7990d31c75f2a148a3091041440af52113e8382b237182",
+              "kind": "reward",
+              "text": "인기인의 훈장 교환·판매 불가",
+              "style": "underline",
+              "box": [
+                850,
+                84,
+                978,
+                120
+              ]
+            }
           ]
         },
         {
