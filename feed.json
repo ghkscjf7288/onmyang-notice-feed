@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T08:39:13.234118+09:00",
+  "generated_at": "2026-12-27T12:01:43.918211+09:00",
   "sources": {
     "world": {
       "status": "error",
-      "checked_at": "2026-12-27T08:39:13.392357+09:00",
+      "checked_at": "2026-12-27T12:01:48.774976+09:00",
       "error_type": "HTTPError",
       "posts": []
     },
     "planet": {
       "status": "ok",
-      "checked_at": "2026-12-27T08:39:15.647407+09:00",
+      "checked_at": "2026-12-27T12:02:01.153675+09:00",
       "posts": [
         {
           "source": "planet",
@@ -285,7 +285,7 @@
     },
     "event": {
       "status": "ok",
-      "checked_at": "2026-12-27T08:39:15.756266+09:00",
+      "checked_at": "2026-12-27T12:02:05.899401+09:00",
       "posts": [
         {
           "source": "event",
@@ -672,7 +672,7 @@
     },
     "patch": {
       "status": "ok",
-      "checked_at": "2026-12-27T08:39:15.835206+09:00",
+      "checked_at": "2026-12-27T12:02:06.018486+09:00",
       "posts": [
         {
           "source": "patch",
@@ -1625,28 +1625,28 @@
           "image_facts": [
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png",
-              "sha256": "94ae30233fa7607dd13d180a1d5dc79b6a32e685daa5147ad61976a5b632f0f2",
+              "sha256": "fcec248fd29d3b71cac434d0ae498bc146e384775aadf6c5e92fc760e776ce24",
               "kind": "xp_coupon",
               "text": "경험치 100% 쿠폰(30분) 2개",
               "style": "box",
               "box": [
-                500,
-                571,
-                890,
-                661
+                493,
+                566,
+                990,
+                671
               ]
             },
             {
               "image_url": "https://mapleplanet.io/uploads/cs/content-869c2cec-bf98-4f09-959d-d0f3634fab9a.png",
-              "sha256": "94ae30233fa7607dd13d180a1d5dc79b6a32e685daa5147ad61976a5b632f0f2",
+              "sha256": "fcec248fd29d3b71cac434d0ae498bc146e384775aadf6c5e92fc760e776ce24",
               "kind": "package_price",
               "text": "패키지 총액 30,200P → 9,900P (67% 할인)",
               "style": "box",
               "box": [
-                12,
-                944,
-                987,
-                984
+                10,
+                940,
+                455,
+                990
               ]
             }
           ]
@@ -2241,21 +2241,6 @@
               "🔹 UI / 편의",
               "https://mapleplanet.io/uploads/cs/content-9a3520ff-2b7a-4433-adf4-d4e4a5235255.png"
             ]
-          ],
-          "image_facts": [
-            {
-              "image_url": "https://mapleplanet.io/uploads/cs/content-c95280d0-b94f-4e90-a6e9-b83bbcb6c9ce.png",
-              "sha256": "f6755f3ea1e134ecae2762654fa974e6ce44fa4eebb7e38f61685642008f96c4",
-              "kind": "reward",
-              "text": "패밀리 특권은 사냥 경험치 20% 증가(15분), 길드 경험치 버프만 중첩",
-              "box": [
-                47,
-                447,
-                815,
-                724
-              ],
-              "style": "box"
-            }
           ]
         },
         {
@@ -2752,21 +2737,6 @@
               "🔹 UI / 편의",
               "https://mapleplanet.io/uploads/cs/content-b4acb5f9-c518-4afc-9721-1cde2d551c11.png"
             ]
-          ],
-          "image_facts": [
-            {
-              "image_url": "https://mapleplanet.io/uploads/cs/content-62e98057-a0c1-4137-9b58-95fea3fbbda1.png",
-              "sha256": "05a9321df7c8cb655d42efb61651f1a40aab980e72a3e7e3d728735bd00ee064",
-              "kind": "reward",
-              "text": "반 레온 원정대 버프 1시간, 물리공격력 +45·마력 +60·물리/마법방어력 +350",
-              "style": "box",
-              "box": [
-                310,
-                299,
-                976,
-                700
-              ]
-            }
           ]
         },
         {
