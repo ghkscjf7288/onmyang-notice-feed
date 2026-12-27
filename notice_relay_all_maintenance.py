@@ -160,7 +160,72 @@ class Post:
     def digest(self):
         return hashlib.sha256(json.dumps(asdict(self),ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 
+def world_nuxt_json(html):
+    node = BeautifulSoup(html, 'html.parser').find('script', id='__NUXT_DATA__')
+    if node is None or node.get('type') != 'application/json' or not node.string:
+        return None
+    try:
+        values = json.loads(node.string)
+    except ValueError as error:
+        raise PartyError('월드 공지 JSON 데이터를 읽지 못했습니다.') from error
+    if not isinstance(values, list):
+        raise PartyError('월드 공지 JSON 형식이 올바르지 않습니다.')
+    return values
+
+
+def world_scalar(values, record, field):
+    reference = record[field]
+    if type(reference) is not int or not 0 <= reference < len(values):
+        raise PartyError('월드 공지 JSON 참조가 올바르지 않습니다.')
+    return values[reference]
+
+
+def world_json_list(html, values):
+    link_pattern = re.compile(r'/ko/community/5005/2120/(\d+)/?')
+    board_links = [
+        match[1] for link in BeautifulSoup(html, 'html.parser').find_all('a', href=True)
+        if (match := link_pattern.fullmatch(link['href']))
+    ]
+    wanted = set(board_links)
+    records = {}
+    fields = {'threadId', 'headlineId', 'title'}
+    for record in values:
+        if isinstance(record, dict) and fields <= record.keys():
+            key = str(world_scalar(values, record, 'threadId'))
+            if key in wanted:
+                title = world_scalar(values, record, 'title')
+                if not isinstance(title, str) or not title.strip() or (key in records and records[key] != title):
+                    raise PartyError('월드 공지 목록 제목을 검증하지 못했습니다.')
+                records[key] = title
+    if not wanted or wanted != records.keys():
+        raise PartyError('월드 공지 목록을 검증하지 못했습니다.')
+    return [(key, records[key], f'{WORLD}/ko/community/5005/2120/{key}')
+            for key in dict.fromkeys(board_links)]
+
+
+def world_json_post(values, key, url):
+    fields = {'threadId', 'title', 'content', 'createDate'}
+    for record in values:
+        if not isinstance(record, dict) or not fields <= record.keys():
+            continue
+        if str(world_scalar(values, record, 'threadId')) != str(key):
+            continue
+        raw = world_scalar(values, record, 'content')
+        name = world_scalar(values, record, 'title')
+        stamp = world_scalar(values, record, 'createDate')
+        if isinstance(raw, str) and isinstance(name, str) and type(stamp) in (int, float):
+            text = plain(raw)
+            if text and name.strip():
+                published = datetime.fromtimestamp(stamp / 1000, KST).date().isoformat()
+                return Post('world', str(key), name, url, published, text, [])
+        break
+    raise PartyError('월드 공지의 전체 JSON 본문을 검증하지 못했습니다.')
+
+
 def world_list(html):
+    values = world_nuxt_json(html)
+    if values is not None:
+        return world_json_list(html, values)
     script,resolve=nuxt(html); result={}
     pattern=rf'threadId:({TOKEN}),headlineId:({TOKEN}),title:({TOKEN})'
     for m in re.finditer(pattern,script):
@@ -170,6 +235,9 @@ def world_list(html):
     return [(key,title,WORLD+f'/ko/community/5005/2120/{key}') for key,title in result.items()]
 
 def world_post(html,key,url):
+    values = world_nuxt_json(html)
+    if values is not None:
+        return world_json_post(values, key, url)
     script,resolve=nuxt(html)
     matches=list(re.finditer(r'thread:\{communityId:',script))
     for start in matches:
