@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T08:48:19.241052+09:00",
+  "generated_at": "2026-12-28T15:17:27.669360+09:00",
   "sources": {
     "world": {
       "status": "error",
-      "checked_at": "2026-12-28T08:48:19.333046+09:00",
+      "checked_at": "2026-12-28T15:17:27.732901+09:00",
       "error_type": "HTTPError",
       "posts": []
     },
     "planet": {
       "status": "ok",
-      "checked_at": "2026-12-28T08:48:22.473512+09:00",
+      "checked_at": "2026-12-28T15:17:30.982019+09:00",
       "posts": [
         {
           "source": "planet",
@@ -285,7 +285,7 @@
     },
     "event": {
       "status": "ok",
-      "checked_at": "2026-12-28T08:48:22.532628+09:00",
+      "checked_at": "2026-12-28T15:17:31.263877+09:00",
       "posts": [
         {
           "source": "event",
@@ -344,8 +344,12 @@
           "title": "플래닛 루돌프의 초대장 !",
           "url": "https://mapleplanet.io/news/events/795",
           "published": "2026-12-23",
-          "body": "MAPLEPLANET\n🎁 플래닛 루돌프의 초대장 이벤트 안내\n단 이틀간 찾아오는 크리스마스 핫타임! 특별한 쿠폰 코드를 통해 루돌프가 준비한 선물을 만나보세요.\n■ 이벤트 기간 : 2026.12.24 00:00 ~ 2026.12.25 23:59\n■ 이벤트 내용 : 크리스마스이브, 크리스마스에 쿠폰 번호를 입력하고 다양한 선물을 받아가세요.\n메이플플래닛을 이용해 주셔서 감사합니다",
+          "body": "종료된 이벤트입니다. 진행 중인 이벤트는 이벤트 목록에서 확인해 주세요.\nMAPLEPLANET\n🎁 플래닛 루돌프의 초대장 이벤트 안내\n단 이틀간 찾아오는 크리스마스 핫타임! 특별한 쿠폰 코드를 통해 루돌프가 준비한 선물을 만나보세요.\n■ 이벤트 기간 : 2026.12.24 00:00 ~ 2026.12.25 23:59\n■ 이벤트 내용 : 크리스마스이브, 크리스마스에 쿠폰 번호를 입력하고 다양한 선물을 받아가세요.\n메이플플래닛을 이용해 주셔서 감사합니다",
           "blocks": [
+            [
+              "주요 변경",
+              "종료된 이벤트입니다. 진행 중인 이벤트는 이벤트 목록 에서 확인해 주세요."
+            ],
             [
               "플래닛 루돌프의 초대장 이벤트 안내",
               "단 이틀간 찾아오는 크리스마스 핫타임! 특별한 쿠폰 코드를 통해 루돌프가 준비한 선물을 만나보세요."
@@ -364,64 +368,6 @@
               "🎁 플래닛 루돌프의 초대장 이벤트 안내",
               "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png"
             ]
-          ],
-          "image_facts": [
-            {
-              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
-              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
-              "kind": "coupon_code",
-              "text": "HAPPYCHRISTMASEVE",
-              "box": [
-                225,
-                387,
-                773,
-                397
-              ],
-              "style": "underline",
-              "valid_from": "2026-12-24T00:00:00+09:00",
-              "valid_until": "2026-12-25T00:00:00+09:00"
-            },
-            {
-              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
-              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
-              "kind": "coupon_rewards",
-              "text": "12월 24일 상세 구성품",
-              "box": [
-                393,
-                411,
-                608,
-                422
-              ],
-              "style": "underline"
-            },
-            {
-              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
-              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
-              "kind": "coupon_code",
-              "text": "PLANETWITHXMAS",
-              "box": [
-                270,
-                571,
-                729,
-                581
-              ],
-              "style": "underline",
-              "valid_from": "2026-12-25T00:00:00+09:00",
-              "valid_until": "2026-12-26T00:00:00+09:00"
-            },
-            {
-              "image_url": "https://mapleplanet.io/uploads/cs/content-85211183-ccbc-458b-a29a-5d5d5fde7bf3.png",
-              "sha256": "02956b9bba64b4f92e6f3f2a57e7c20c981c3a7af41095767cd73adfdc5ddadb",
-              "kind": "coupon_rewards",
-              "text": "12월 25일 상세 구성품",
-              "box": [
-                393,
-                595,
-                608,
-                606
-              ],
-              "style": "underline"
-            }
           ]
         },
         {
@@ -672,7 +618,7 @@
     },
     "patch": {
       "status": "ok",
-      "checked_at": "2026-12-28T08:48:23.533681+09:00",
+      "checked_at": "2026-12-28T15:17:31.468152+09:00",
       "posts": [
         {
           "source": "patch",
