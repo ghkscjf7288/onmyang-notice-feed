@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "notices": [
+    {
+      "key": "801",
+      "url": "https://mapleplanet.io/news/notices/801",
+      "title": "2027년, 모험가 여러분께 전하는 새해 편지",
+      "published": "2027-01-01",
+      "review_status": "official_verified",
+      "facts": [
+        "새해 선물 패키지 지급",
+        "사용 기간: 1월 1일 00:00 ~ 2월 28일 23:59 (한국 시간)",
+        "계정당 1회 사용 가능 · 선착순 제한 없음",
+        "치장 아이템, 펜던트 슬롯, 펫 생명의 물, 인벤토리 확장 등 (상세 구성은 공식 이미지 참조)"
+      ],
+      "images": ["https://mapleplanet.io/uploads/cs/content-878d71e4-2141-40dc-9e41-e76fe1fa0da5.png"],
+      "coupons":[{"code":"CLOUDSHEEP2027","valid_from":"2027-01-01T00:00:00+09:00","valid_until":"2027-03-01T00:00:00+09:00","evidence":"https://mapleplanet.io/uploads/cs/content-878d71e4-2141-40dc-9e41-e76fe1fa0da5.png"}]
+    }
+  ]
+}
