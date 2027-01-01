@@ -1,32 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T08:04:56.934670+09:00",
+  "generated_at": "2027-01-01T11:45:15.113831+09:00",
   "sources": {
     "world": {
       "status": "error",
-      "checked_at": "2027-01-01T08:04:58.539297+09:00",
+      "checked_at": "2027-01-01T11:45:15.173564+09:00",
       "error_type": "HTTPError",
       "posts": []
     },
     "planet": {
       "status": "ok",
-      "checked_at": "2027-01-01T08:05:04.805040+09:00",
+      "checked_at": "2027-01-01T11:45:16.862365+09:00",
       "posts": [
-        {
-          "source": "planet",
-          "key": "801",
-          "title": "2027년, 모험가 여러분께 전하는 새해 편지",
-          "url": "https://mapleplanet.io/news/notices/801",
-          "published": "2027-01-01",
-          "body": "MAPLEPLANET\n⭐ 2027년, 모험가 여러분께 전하는 새해 편지\n메이플플래닛을 이용해 주셔서 감사합니다",
-          "blocks": [],
-          "images": [
-            [
-              "⭐ 2027년, 모험가 여러분께 전하는 새해 편지",
-              "https://mapleplanet.io/uploads/cs/content-878d71e4-2141-40dc-9e41-e76fe1fa0da5.png"
-            ]
-          ]
-        },
         {
           "source": "planet",
           "key": "802",
@@ -343,7 +328,7 @@
     },
     "event": {
       "status": "ok",
-      "checked_at": "2027-01-01T08:05:06.551421+09:00",
+      "checked_at": "2027-01-01T11:45:17.086475+09:00",
       "posts": [
         {
           "source": "event",
@@ -680,7 +665,7 @@
     },
     "patch": {
       "status": "ok",
-      "checked_at": "2027-01-01T08:05:06.699558+09:00",
+      "checked_at": "2027-01-01T11:45:17.073784+09:00",
       "posts": [
         {
           "source": "patch",
